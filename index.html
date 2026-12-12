@@ -10,7 +10,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-id" content="mxjwrtlp" />
+    <meta name="build-id" content="mxjws820" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>AOSS 后台管理</title>
     <script>
@@ -20,9 +20,10 @@
       } catch (_) {}
       // 构建版本探测：index.html 可能被浏览器或 CDN 缓存，导致页面继续引用旧
       // 的 hash bundle。用 no-store 拉一次线上 index.html，发现 build-id 变化
-      // 就强制刷新；同一 build-id 只刷新一次，避免缓存未过期时反复刷新。
+      // 就用带版本参数的地址重新加载（换 URL 可绕过文档缓存）；同一 build-id
+      // 只处理一次，避免缓存未过期时反复刷新。
       ;(function () {
-        var current = 'mxjwrtlp'
+        var current = 'mxjws820'
         if (!current || current.indexOf('%') !== -1) return
         fetch('/index.html?t=' + Date.now(), { cache: 'no-store' })
           .then(function (response) { return response.ok ? response.text() : '' })
@@ -32,7 +33,9 @@
             var guard = 'aoss_admin_build_' + matched[1]
             if (sessionStorage.getItem(guard)) return
             sessionStorage.setItem(guard, '1')
-            location.reload()
+            var url = new URL(location.href)
+            url.searchParams.set('v', matched[1])
+            location.replace(url.toString())
           })
           .catch(function () {})
       })()
