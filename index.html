@@ -10,20 +10,26 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-id" content="my8xb1p0" />
+    <meta name="build-id" content="my8xry0f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>AOSS 后台管理</title>
     <script>
+      // 首屏就确定主题，避免暗黑模式下先闪一帧白底。
+      // 默认跟随系统（auto），用户显式选择过 light/dark 则以其为准。
       try {
-        const theme = localStorage.getItem('admin_theme') || 'light'
-        document.documentElement.dataset.theme = theme
+        var mode = localStorage.getItem('admin_theme') || 'auto'
+        if (mode !== 'light' && mode !== 'dark' && mode !== 'auto') mode = 'auto'
+        var dark = mode === 'dark' ||
+          (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
       } catch (_) {}
       // 构建版本探测：index.html 可能被浏览器或 CDN 缓存，导致页面继续引用旧
       // 的 hash bundle。用 no-store 拉一次线上 index.html，发现 build-id 变化
       // 就用带版本参数的地址重新加载（换 URL 可绕过文档缓存）；同一 build-id
       // 只处理一次，避免缓存未过期时反复刷新。
       ;(function () {
-        var current = 'my8xb1p0'
+        var current = 'my8xry0f'
         if (!current || current.indexOf('%') !== -1) return
         fetch('/index.html?t=' + Date.now(), { cache: 'no-store' })
           .then(function (response) { return response.ok ? response.text() : '' })
@@ -40,8 +46,8 @@
           .catch(function () {})
       })()
     </script>
-    <script type="module" crossorigin src="/assets/index-cj9rI2Mg.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BjQidkCc.css">
+    <script type="module" crossorigin src="/assets/index-BPMmsOk1.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C7v6vmg8.css">
   </head>
   <body>
     <div id="app"></div>
