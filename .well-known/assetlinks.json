@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.get_login_creds"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cc.tuuz.aoss_admin",
+      "sha256_cert_fingerprints": [
+        "8B:D4:C9:51:A4:7C:49:1B:69:7C:D3:C3:30:D2:7A:53:28:ED:9F:06:DC:1A:7F:DB:00:D3:0C:DE:77:17:11:C3"
+      ]
+    }
+  }
+]
